@@ -1,71 +1,109 @@
 "use client";
 
+import { useTheme, useIsDark } from "../hooks/useTheme";
+
+const capabilities = [
+    {
+        title: "Custom AI & LLM Integration",
+        description: "Neural networks and custom models tailored to your business logic. From RAG pipelines to fine-tuned transformers.",
+        icon: "neurology",
+        size: "large",
+        gradient: "from-[#E35336]/10 to-transparent",
+    },
+    {
+        title: "High-Performance Backends",
+        description: "Scalable API architectures designed for speed, reliability, and massive throughput.",
+        icon: "dns",
+        size: "small",
+    },
+    {
+        title: "Modern Web Applications",
+        description: "Sleek, responsive front-end layers built with modern frameworks like React and Next.js.",
+        icon: "layers",
+        size: "small",
+    },
+    {
+        title: "Cloud Infrastructure & DevOps",
+        description: "Automated CI/CD pipelines, container orchestration, and serverless deployments ensuring 99.99% uptime.",
+        icon: "cloud_sync",
+        size: "large",
+        gradient: "from-transparent to-[#E35336]/10",
+    },
+];
+
 export default function Capabilities() {
+    const theme = useTheme();
+    const isDark = useIsDark(theme);
+
     return (
-        <section id="services" className="py-24 px-6 lg:px-8 max-w-7xl mx-auto w-full">
-            <div className="mb-12 md:mb-16">
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Core Capabilities</h2>
-                <p className="text-slate-400 max-w-xl text-lg">We don{`'`}t just write code; we architect solutions that scale with your ambition.</p>
+        <section id="services" className="py-28 px-6 lg:px-8 max-w-7xl mx-auto w-full">
+            {/* Section header */}
+            <div className="mb-16 animate-fade-up">
+                <div className="flex items-center gap-4 mb-4">
+                    <span className="text-xs font-mono text-[#E35336]">01</span>
+                    <div className="h-px w-16 bg-[#E35336]/30"></div>
+                </div>
+                <h2 className="text-4xl md:text-5xl font-display font-bold mb-4" style={{ color: isDark ? '#FAFAFA' : 'var(--text-primary)' }}>
+                    Core Capabilities
+                </h2>
+                <p className="text-lg max-w-xl" style={{ color: isDark ? 'rgba(255,255,255,0.6)' : 'var(--text-secondary)' }}>
+                    We don&apos;t just write code; we architect solutions that scale with your ambition.
+                </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
-                {/* Card 1: AI */}
-                <div className="group relative md:col-span-2 overflow-hidden rounded-xl border border-white/10 bg-surface-dark hover:border-primary/50 transition-colors duration-300">
+            {/* Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {capabilities.map((cap, index) => (
                     <div
-                        className="absolute inset-0 bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-700"
-                        style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBlJ_32aR_TNsCwttlocsyZSmmSGup1ySwnXj6TdIPrmWkP16Jeae5IQbCdL7jnnxk6lHvldNZ0Flh3obD-Wvvq0-JmVCZw13zejhUu3xfPUPPg-6ky9Xex0ON7H94i0la-oc_OIe1ttq01zobJVuhFO1qSQbkqyhIx_NbI-s4GmwLSLh4deYe7UyS3ic93gkUl5fTGEcFfqsjrQHKyqt8BbM31btO00zXrBuZgH4tq97d1yaqzwdE-WekV4A2uCyXo_p7W-7rlgxqS')" }}
-                    ></div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-                    <div className="relative h-full flex flex-col justify-end p-8">
-                        <div className="h-10 w-10 rounded-lg bg-primary/20 backdrop-blur-md flex items-center justify-center mb-4 text-primary border border-primary/30">
-                            <span className="material-symbols-outlined">neurology</span>
+                        key={index}
+                        className={`group relative overflow-hidden rounded-2xl border-2 transition-all duration-500 hover:border-[#E35336] hover:shadow-xl hover:shadow-[#E35336]/10 cursor-pointer animate-fade-up`}
+                        style={{ 
+                            animationDelay: `${index * 0.1 + 0.2}s`,
+                            backgroundColor: isDark ? 'rgba(20, 20, 20, 0.8)' : 'var(--bg-surface)',
+                            borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
+                        }}
+                    >
+                        {/* Gradient background on hover */}
+                        <div className={`absolute inset-0 bg-gradient-to-br ${cap.gradient || 'from-[#E35336]/5 to-transparent'} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
+                        
+                        {/* Corner decorations */}
+                        <div className="absolute top-0 right-0 w-20 h-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <div className="absolute top-4 right-4 w-3 h-3 border-t-2 border-r-2 border-[#E35336]"></div>
+                            <div className="absolute top-8 right-8 w-2 h-2 border-t border-r border-[#E35336]/50"></div>
                         </div>
-                        <h3 className="text-2xl font-bold text-white mb-2">Custom AI & LLM Integration</h3>
-                        <p className="text-slate-300">Neural networks and custom models tailored to your business logic. From RAG pipelines to fine-tuned transformers.</p>
-                    </div>
-                </div>
 
-                {/* Card 2: Backend */}
-                <div className="group relative overflow-hidden rounded-xl border border-white/10 bg-surface-dark hover:border-primary/50 transition-colors duration-300">
-                    <div className="absolute top-0 right-0 p-8 opacity-20 group-hover:opacity-30 transition-opacity">
-                        <span className="material-symbols-outlined text-[120px] text-white">dns</span>
-                    </div>
-                    <div className="relative h-full flex flex-col justify-end p-8">
-                        <div className="h-10 w-10 rounded-lg bg-white/10 backdrop-blur-md flex items-center justify-center mb-4 text-white border border-white/20">
-                            <span className="material-symbols-outlined">settings_ethernet</span>
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-2">High-Performance Backends</h3>
-                        <p className="text-slate-400 text-sm">Scalable API architectures designed for speed, reliability, and massive throughput.</p>
-                    </div>
-                </div>
+                        <div className="relative p-8 flex flex-col justify-between h-full min-h-[280px]">
+                            {/* Icon */}
+                            <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-[#E35336]/20 ${isDark ? 'bg-white/5' : 'bg-[var(--bg-primary)]'}`}
+                                style={{ border: '1px solid ' + (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.06)') }}
+                            >
+                                <span className={`material-symbols-outlined text-2xl transition-colors duration-300 group-hover:text-[#E35336] ${isDark ? 'text-white/70' : 'text-[var(--text-secondary)]'}`}>
+                                    {cap.icon}
+                                </span>
+                            </div>
 
-                {/* Card 3: Web Apps */}
-                <div className="group relative overflow-hidden rounded-xl border border-white/10 bg-surface-dark hover:border-primary/50 transition-colors duration-300">
-                    <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div className="relative h-full flex flex-col justify-end p-8">
-                        <div className="h-10 w-10 rounded-lg bg-white/10 backdrop-blur-md flex items-center justify-center mb-4 text-white border border-white/20">
-                            <span className="material-symbols-outlined">layers</span>
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-2">Modern Web Applications</h3>
-                        <p className="text-slate-400 text-sm">Sleek, responsive front-end layers built with modern frameworks like React and Next.js.</p>
-                    </div>
-                </div>
+                            {/* Content */}
+                            <div>
+                                <h3 className={`text-xl md:text-2xl font-display font-bold mb-3 transition-colors duration-300 group-hover:text-[#E35336] ${isDark ? 'text-white' : 'var(--text-primary)'}`}>
+                                    {cap.title}
+                                </h3>
+                                <p className={`text-sm leading-relaxed ${isDark ? 'text-white/50' : 'text-[var(--text-secondary)]'}`}>
+                                    {cap.description}
+                                </p>
+                            </div>
 
-                {/* Card 4: DevOps/Infrastructure */}
-                <div className="group relative md:col-span-2 overflow-hidden rounded-xl border border-white/10 bg-surface-dark hover:border-primary/50 transition-colors duration-300">
-                    <div
-                        className="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-overlay"
-                        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1558494949-ef526b0042a0?q=80&w=1000&auto=format&fit=crop')" }}
-                    ></div>
-                    <div className="absolute inset-0 bg-gradient-to-l from-transparent via-black/80 to-black"></div>
-                    <div className="relative h-full flex flex-col justify-center items-start p-8 md:w-2/3">
-                        <div className="h-10 w-10 rounded-lg bg-white/10 backdrop-blur-md flex items-center justify-center mb-4 text-white border border-white/20">
-                            <span className="material-symbols-outlined">cloud_sync</span>
+                            {/* Arrow indicator */}
+                            <div className={`absolute bottom-8 right-8 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 group-hover:translate-x-2 group-hover:-translate-y-2 ${isDark ? 'bg-white/5' : 'bg-black/5'}`}>
+                                <span className={`material-symbols-outlined text-lg transition-colors duration-300 group-hover:text-[#E35336] ${isDark ? 'text-white/50' : 'text-[var(--text-secondary)]'}`}>
+                                    arrow_forward
+                                </span>
+                            </div>
                         </div>
-                        <h3 className="text-2xl font-bold text-white mb-2">Cloud Infrastructure & DevOps</h3>
-                        <p className="text-slate-300">Automated CI/CD pipelines, container orchestration, and serverless deployments ensuring 99.99% uptime.</p>
+
+                        {/* Bottom accent line */}
+                        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#E35336]/0 to-transparent group-hover:via-[#E35336]/50 transition-all duration-500"></div>
                     </div>
-                </div>
+                ))}
             </div>
         </section>
     );
