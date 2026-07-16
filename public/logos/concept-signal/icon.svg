@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Orbit1Lab Signal mark</title>
+  <desc id="desc">Telemetry arc that resolves into a rising signal - orbit as data path</desc>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0C1C19"/>
+  <!-- Dashed telemetry orbit -->
+  <circle cx="32" cy="34" r="16" fill="none" stroke="#0D7A6F" stroke-width="1.5"
+          stroke-dasharray="2.5 3.5" opacity="0.45"/>
+  <!-- Continuous signal path that "orbits" then spikes -->
+  <path d="M14 38
+           C18 28, 22 24, 26 28
+           C30 32, 32 40, 36 36
+           C40 32, 42 22, 48 18"
+        fill="none" stroke="#3DCEB8" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Peak node -->
+  <circle cx="48" cy="18" r="2.8" fill="#3DCEB8"/>
+  <!-- Baseline tick marks (lab / instrument feel) -->
+  <path d="M16 46h4M24 46h4M32 46h4M40 46h4" stroke="#0D7A6F" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+</svg>

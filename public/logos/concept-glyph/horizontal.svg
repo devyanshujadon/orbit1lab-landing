@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" role="img" aria-labelledby="title desc">
+  <title id="title">Orbit1Lab Glyph horizontal</title>
+  <desc id="desc">Glyph mark with wordmark</desc>
+  <g>
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="#0C1C19"/>
+    <path d="M42 20.5 C34 16 24 17.5 19.5 25.5 C14.5 34.5 17 46 27 50.5 C34 54 42 51.5 46 46"
+          fill="none" stroke="#0D7A6F" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M40 18 L40 46" fill="none" stroke="#3DCEB8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M35.5 18.5 H44.5" fill="none" stroke="#3DCEB8" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M46 30c4 2 5 7 2 11" fill="none" stroke="#0D7A6F" stroke-width="1.75" stroke-linecap="round" opacity="0.55"/>
+  </g>
+  <text x="76" y="40" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700" fill="#0C1C19" letter-spacing="-0.03em">Orbit<tspan fill="#0D7A6F">1</tspan>Lab</text>
+</svg>

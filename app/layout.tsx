@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Space_Mono, Outfit, JetBrains_Mono } from "next/font/google";
+import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
+const syne = Syne({
+  variable: "--font-syne",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["500", "600", "700", "800"],
 });
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -17,12 +17,23 @@ const outfit = Outfit({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "Orbit1Lab - Engineering Intelligent Systems",
-  description: "Engineering Intelligent Systems & Scalable Architecture",
+  title: "Orbit1Lab - AI-powered software for startups",
+  description:
+    "We build AI-powered software for startups and growing businesses. MVPs, internal tools, and web apps with clear timelines and full code ownership. Pune, India.",
+  openGraph: {
+    title: "Orbit1Lab - AI-powered software for startups",
+    description:
+      "Clear process, transparent pricing, and product-grade delivery for startups and growing teams.",
+    type: "website",
+    locale: "en_IN",
+  },
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
@@ -31,13 +42,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="light">
+    <html lang="en" className="light" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('orbit1lab-theme');if(t==='dark'){document.documentElement.classList.remove('light');document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.style.colorScheme='light';}}catch(e){}})();`,
+          }}
+        />
       </head>
       <body
-        className={`${spaceMono.variable} ${outfit.variable} ${jetbrainsMono.variable} bg-[var(--bg-primary)] text-[var(--text-primary)] font-body antialiased overflow-x-hidden`}
+        className={`${syne.variable} ${jakarta.variable} ${jetbrainsMono.variable} bg-page text-main font-body antialiased overflow-x-hidden`}
       >
         {children}
       </body>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Orbit1Lab Portal mark</title>
+  <desc id="desc">Architectural portal frame with a trajectory cutting through - software as gateway</desc>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0C1C19"/>
+  <!-- Outer portal frame -->
+  <rect x="16" y="16" width="32" height="32" rx="9" fill="none" stroke="#0D7A6F" stroke-width="2.5"/>
+  <!-- Inner frame (depth) -->
+  <rect x="21" y="21" width="22" height="22" rx="6" fill="none" stroke="#0D7A6F" stroke-width="1.25" opacity="0.4"/>
+  <!-- Trajectory cutting the portal -->
+  <path d="M12 44 C22 38, 28 22, 38 20 C46 18, 50 26, 52 34"
+        fill="none" stroke="#3DCEB8" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Craft / node -->
+  <circle cx="38" cy="20" r="2.6" fill="#3DCEB8"/>
+  <!-- Corner cut accents (lab instrument) -->
+  <path d="M16 24v-2.5A5.5 5.5 0 0 1 21.5 16H24" fill="none" stroke="#3DCEB8" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+</svg>

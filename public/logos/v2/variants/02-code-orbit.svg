@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-labelledby="t d">
+  <title id="t">Code Orbit</title>
+  <desc id="d">Angle brackets in orbital positions - software syntax as celestial structure</desc>
+  <!-- Four code brackets on an invisible orbit - reads as both </> and constellation -->
+  <g stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- NW < -->
+    <path d="M34 28 L22 40 L34 52"/>
+    <!-- NE > -->
+    <path d="M66 28 L78 40 L66 52"/>
+    <!-- SW soft arc connector -->
+    <path d="M28 62 Q50 78 72 62" opacity="0.45" stroke-width="3.5"/>
+  </g>
+  <!-- Center node = lab focus -->
+  <circle cx="50" cy="44" r="6" fill="currentColor"/>
+  <circle cx="50" cy="44" r="2.2" fill="none" stroke="currentColor" stroke-width="0" class="hole"/>
+</svg>

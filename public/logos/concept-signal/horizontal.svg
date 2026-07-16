@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" role="img" aria-labelledby="title desc">
+  <title id="title">Orbit1Lab Signal horizontal</title>
+  <desc id="desc">Signal mark with wordmark</desc>
+  <g>
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="#0C1C19"/>
+    <circle cx="32" cy="34" r="16" fill="none" stroke="#0D7A6F" stroke-width="1.5" stroke-dasharray="2.5 3.5" opacity="0.45"/>
+    <path d="M14 38 C18 28, 22 24, 26 28 C30 32, 32 40, 36 36 C40 32, 42 22, 48 18"
+          fill="none" stroke="#3DCEB8" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="18" r="2.8" fill="#3DCEB8"/>
+    <path d="M16 46h4M24 46h4M32 46h4M40 46h4" stroke="#0D7A6F" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+  </g>
+  <text x="76" y="40" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700" fill="#0C1C19" letter-spacing="-0.03em">Orbit<tspan fill="#0D7A6F">1</tspan>Lab</text>
+</svg>

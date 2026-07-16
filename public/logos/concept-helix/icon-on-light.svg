@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Orbit1Lab Helix mark on light</title>
+  <desc id="desc">Helix monogram on teal tile</desc>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0D7A6F"/>
+  <path d="M18 40c0-12 8.5-20 16-20s14 6 14 14-5 12-11 12c-4 0-7-2.5-7-6.5s2.8-6 6.5-6 5.5 2 5.5 5"
+        fill="none" stroke="#B8EDE4" stroke-width="2.75" stroke-linecap="round"/>
+  <path d="M46 24c0 12-8.5 20-16 20s-14-6-14-14 5-12 11-12c4 0 7 2.5 7 6.5s-2.8 6-6.5 6-5.5-2-5.5-5"
+        fill="none" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round"/>
+  <circle cx="39.5" cy="32.5" r="2.4" fill="#FFFFFF"/>
+  <circle cx="24.5" cy="31.5" r="2.2" fill="#0C1C19"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" role="img" aria-labelledby="title desc">
+  <title id="title">Orbit1Lab node horizontal</title>
+  <desc id="desc">Constellation mark with wordmark for light backgrounds</desc>
+  <defs>
+    <style>
+      .bg { fill: #0C1C19; }
+      .line { fill: none; stroke: #0D7A6F; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+      .orbit { fill: none; stroke: #0D7A6F; stroke-width: 1.25; opacity: 0.35; }
+      .node-a { fill: #3DCEB8; }
+      .node-b { fill: #0D7A6F; }
+      .node-c { fill: #F1F4F3; }
+      .word { fill: #0C1C19; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-weight: 700; letter-spacing: -0.03em; }
+      .word-accent { fill: #0D7A6F; }
+    </style>
+  </defs>
+  <g>
+    <rect class="bg" x="2" y="2" width="60" height="60" rx="16"/>
+    <ellipse class="orbit" cx="32" cy="33" rx="20" ry="12" transform="rotate(-18 32 33)"/>
+    <path class="line" d="M22 41 L32 20 L44 41 Z"/>
+    <circle class="node-a" cx="32" cy="20" r="3.6"/>
+    <circle class="node-b" cx="22" cy="41" r="3.1"/>
+    <circle class="node-c" cx="44" cy="41" r="3.1"/>
+  </g>
+  <text class="word" x="76" y="40" font-size="26">
+    Orbit<tspan class="word-accent">1</tspan>Lab
+  </text>
+</svg>

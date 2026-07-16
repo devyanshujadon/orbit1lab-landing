@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Orbit1Lab icon on light</title>
+  <desc id="desc">Orbital mark for light backgrounds</desc>
+  <defs>
+    <style>
+      .bg { fill: #0D7A6F; }
+      .orbit { fill: none; stroke: #E8F5F2; stroke-width: 2.5; stroke-linecap: round; opacity: 0.9; }
+      .orbit-soft { fill: none; stroke: #E8F5F2; stroke-width: 1.25; opacity: 0.35; }
+      .node { fill: #FFFFFF; }
+      .mono { fill: #FFFFFF; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+  <rect class="bg" x="2" y="2" width="60" height="60" rx="16"/>
+  <ellipse class="orbit-soft" cx="32" cy="32" rx="22" ry="14" transform="rotate(-28 32 32)"/>
+  <ellipse class="orbit" cx="32" cy="32" rx="18" ry="11" transform="rotate(-28 32 32)"/>
+  <circle class="node" cx="47.2" cy="24.2" r="2.6"/>
+  <text class="mono" x="32" y="37.5" text-anchor="middle" font-size="15" letter-spacing="-0.04em">O1</text>
+</svg>

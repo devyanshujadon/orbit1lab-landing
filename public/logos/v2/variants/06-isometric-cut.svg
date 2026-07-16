@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-labelledby="t d">
+  <title id="t">Isometric Cut</title>
+  <desc id="d">Isometric cube with an orbital slice - lab architecture meets path</desc>
+  <!-- Isometric cube outline -->
+  <g stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Top face -->
+    <path d="M50 22 L72 34 L50 46 L28 34 Z" opacity="0.35"/>
+    <!-- Left face -->
+    <path d="M28 34 L50 46 L50 72 L28 60 Z"/>
+    <!-- Right face -->
+    <path d="M50 46 L72 34 L72 60 L50 72 Z" opacity="0.55"/>
+  </g>
+  <!-- Orbital cut across the form -->
+  <path d="M24 48 Q50 36 76 52" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="76" cy="52" r="3.8" fill="currentColor"/>
+</svg>

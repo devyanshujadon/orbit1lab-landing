@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-labelledby="t d">
+  <title id="t">Flux Ribbon</title>
+  <desc id="d">A single ribbon that folds into an abstract O then snaps into a 1 - continuous motion monogram</desc>
+  <!-- Continuous ribbon path forming O-then-1 -->
+  <path d="M62 28
+           C48 18 28 24 24 40
+           C20 56 32 72 50 72
+           C62 72 70 64 70 54
+           C70 46 64 42 56 42
+           L56 28
+           L56 76"
+        stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Accent terminal -->
+  <circle cx="56" cy="24" r="4" fill="currentColor"/>
+</svg>

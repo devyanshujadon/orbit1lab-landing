@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orbit1Lab — Logo Generator v2</title>
+  <style>
+    :root {
+      --bg: #0a0f0e;
+      --panel: #111a18;
+      --text: #edf5f2;
+      --muted: #8fa39c;
+      --accent: #3dceb8;
+      --teal: #0d7a6f;
+      --ink: #0c1c19;
+      --bone: #f1f4f3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 3rem 1.5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header p.kicker {
+      color: var(--accent);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 0 0 0.75rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 0.75rem;
+      font-weight: 700;
+    }
+    header .lead {
+      color: var(--muted);
+      max-width: 40rem;
+      margin: 0;
+    }
+    .toolbar {
+      max-width: 1100px;
+      margin: 0 auto 1.5rem;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .toolbar button {
+      border: 1px solid rgba(237,245,242,0.12);
+      background: var(--panel);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .toolbar button.active {
+      color: var(--ink);
+      background: var(--accent);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(237,245,242,0.08);
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+      transition: transform 0.35s cubic-bezier(0.32,0.72,0,1), border-color 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(61,206,184,0.35);
+    }
+    .stage {
+      aspect-ratio: 1;
+      border-radius: 1rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      background: #060a09;
+      color: var(--accent);
+      transition: background 0.3s, color 0.3s;
+    }
+    .stage.light {
+      background: var(--bone);
+      color: var(--teal);
+    }
+    .stage.ink {
+      background: var(--ink);
+      color: #3dceb8;
+    }
+    .stage img, .stage object {
+      width: 58%;
+      height: 58%;
+    }
+    .stage svg {
+      width: 58%;
+      height: 58%;
+    }
+    .meta h2 {
+      font-size: 1rem;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .meta p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .meta .tag {
+      display: inline-block;
+      margin-top: 0.65rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer code {
+      color: var(--accent);
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker">logo-generator · v2</p>
+    <h1>Orbit1Lab mark concepts</h1>
+    <p class="lead">
+      Ten distinct systems from the logo-generator workflow — geometric, line, cutout, and mixed compositions.
+      Built for a boutique AI software studio. Avoids the generic planet-ring cliché.
+    </p>
+  </header>
+
+  <div class="toolbar" role="group" aria-label="Preview background">
+    <button type="button" data-bg="dark" class="active">Dark</button>
+    <button type="button" data-bg="light">Light</button>
+    <button type="button" data-bg="ink">Forest</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <p>
+      Files live in <code>public/logos/v2/variants/</code>.
+      Pick a favorite and we can lock it into navbar, favicon, and full lockups.
+    </p>
+  </footer>
+
+  <script>
+    const variants = [
+      {
+        id: "01-eclipse-gate",
+        name: "Eclipse Gate",
+        why: "Overlapping circles form a vesica portal. The 1 is a solid pier through the intersection — dual systems meeting.",
+        pattern: "Mixed · intersection geometry"
+      },
+      {
+        id: "02-code-orbit",
+        name: "Code Orbit",
+        why: "Syntax angle brackets as celestial structure. Software DNA without drawing a planet.",
+        pattern: "Line system · brackets"
+      },
+      {
+        id: "03-seed-spiral",
+        name: "Seed Spiral",
+        why: "Growth from a dense core outward. Lab as origin, orbit as expansion.",
+        pattern: "Spiral · continuous path"
+      },
+      {
+        id: "04-split-tension",
+        name: "Split Tension",
+        why: "Offset hemispheres create motion without a ring. The gap is the brand energy.",
+        pattern: "Geometric split"
+      },
+      {
+        id: "05-horizon-stack",
+        name: "Horizon Stack",
+        why: "System layers as stacked horizons. The vertical riser ties layers into a 1.",
+        pattern: "Line stack · layered"
+      },
+      {
+        id: "06-isometric-cut",
+        name: "Isometric Cut",
+        why: "Architectural cube with a trajectory slice — product engineering, not astronomy.",
+        pattern: "Isometric · path accent"
+      },
+      {
+        id: "07-radial-scan",
+        name: "Radial Scan",
+        why: "Asymmetric radar sweeps. Precision scanning / delivery, incomplete on purpose.",
+        pattern: "Radial arcs"
+      },
+      {
+        id: "08-word-cut",
+        name: "Word Cut",
+        why: "Solid O with 1 as negative space. Bold, app-icon friendly, highly ownable.",
+        pattern: "Solid + cutout"
+      },
+      {
+        id: "09-flux-ribbon",
+        name: "Flux Ribbon",
+        why: "One continuous ribbon that folds O then snaps into 1 — monogram as motion.",
+        pattern: "Ribbon monogram"
+      },
+      {
+        id: "10-lattice-core",
+        name: "Lattice Core",
+        why: "Hex structure + bright core. Molecular/lab without the atom cliché.",
+        pattern: "Lattice · hex"
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+
+    function render(bgClass) {
+      grid.innerHTML = variants.map((v) => `
+        <article class="card">
+          <div class="stage ${bgClass}">
+            <img src="variants/${v.id}.svg" alt="${v.name}" />
+          </div>
+          <div class="meta">
+            <h2>${v.name}</h2>
+            <p>${v.why}</p>
+            <span class="tag">${v.pattern}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    render("");
+
+    document.querySelectorAll(".toolbar button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".toolbar button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const map = { dark: "", light: "light", ink: "ink" };
+        render(map[btn.dataset.bg] || "");
+      });
+    });
+  </script>
+</body>
+</html>

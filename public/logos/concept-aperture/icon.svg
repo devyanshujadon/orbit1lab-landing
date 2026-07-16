@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Orbit1Lab Aperture mark</title>
+  <desc id="desc">Shutter-style orbital blades around a vertical 1 slit - lab observation meets orbit</desc>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0C1C19"/>
+  <!-- Six orbital blades (aperture / iris) -->
+  <g fill="none" stroke="#0D7A6F" stroke-width="2.4" stroke-linecap="round">
+    <path d="M32 14c6 3 10 8 12 14"/>
+    <path d="M46 24c3 6 3 12 0 18"/>
+    <path d="M44 44c-3 6-8 10-14 12"/>
+    <path d="M32 50c-6-3-10-8-12-14"/>
+    <path d="M18 40c-3-6-3-12 0-18"/>
+    <path d="M20 20c3-6 8-10 14-12"/>
+  </g>
+  <!-- Inner orbital guide -->
+  <circle cx="32" cy="32" r="9" fill="none" stroke="#0D7A6F" stroke-width="1.2" opacity="0.35"/>
+  <!-- The "1" as aperture slit / light core -->
+  <rect x="30" y="22" width="4" height="20" rx="2" fill="#3DCEB8"/>
+  <circle cx="32" cy="20.5" r="1.6" fill="#3DCEB8"/>
+</svg>

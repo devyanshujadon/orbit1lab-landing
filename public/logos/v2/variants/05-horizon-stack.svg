@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-labelledby="t d">
+  <title id="t">Horizon Stack</title>
+  <desc id="d">Three curved horizons stacking like system layers, ends bending into an orbital cup</desc>
+  <g stroke="currentColor" stroke-width="5" stroke-linecap="round">
+    <!-- Layered paths - each longer, slightly more curved -->
+    <path d="M26 34 H74"/>
+    <path d="M22 50 Q50 44 78 50"/>
+    <path d="M18 66 Q50 78 82 66"/>
+  </g>
+  <!-- Vertical riser connecting layers into a 1 -->
+  <path d="M50 28 V70" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="50" cy="26" r="3.5" fill="currentColor"/>
+</svg>

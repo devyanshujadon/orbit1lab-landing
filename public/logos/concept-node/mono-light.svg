@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Orbit1Lab node monochrome light</title>
+  <desc id="desc">Single-color node mark for dark backgrounds</desc>
+  <g fill="none" stroke="#EDF5F2" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="33" rx="20" ry="12" stroke-width="1.25" opacity="0.4" transform="rotate(-18 32 33)"/>
+    <path d="M22 41 L32 20 L44 41 Z"/>
+  </g>
+  <circle cx="32" cy="20" r="3.6" fill="#EDF5F2"/>
+  <circle cx="22" cy="41" r="3.1" fill="#EDF5F2"/>
+  <circle cx="44" cy="41" r="3.1" fill="#EDF5F2"/>
+</svg>

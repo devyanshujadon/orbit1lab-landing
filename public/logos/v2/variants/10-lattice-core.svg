@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-labelledby="t d">
+  <title id="t">Lattice Core</title>
+  <desc id="d">Hex lattice fragment with a bright core - lab structure, molecular without cliché atom</desc>
+  <g stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Hexagon -->
+    <path d="M50 18 L74 32 L74 60 L50 74 L26 60 L26 32 Z" opacity="0.35"/>
+    <!-- Inner hex -->
+    <path d="M50 30 L64 38 L64 54 L50 62 L36 54 L36 38 Z"/>
+    <!-- Structural spokes -->
+    <path d="M50 30 V18" opacity="0.5"/>
+    <path d="M64 38 L74 32" opacity="0.5"/>
+    <path d="M64 54 L74 60" opacity="0.5"/>
+    <path d="M50 62 V74" opacity="0.5"/>
+    <path d="M36 54 L26 60" opacity="0.5"/>
+    <path d="M36 38 L26 32" opacity="0.5"/>
+  </g>
+  <circle cx="50" cy="46" r="5" fill="currentColor"/>
+</svg>
