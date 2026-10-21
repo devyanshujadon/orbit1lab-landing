@@ -1,113 +1,147 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useReveal } from "../hooks/useReveal";
 
 const demos = [
   {
+    tab: "Support desk",
     title: "AI customer support desk",
-    description:
-      "Support inbox with AI draft replies, knowledge-base retrieval, and human escalation.",
+    body: "Support inbox with AI draft replies, knowledge-base retrieval, and human escalation.",
     stack: ["Next.js", "OpenAI", "PostgreSQL"],
+    parts: ["AI draft replies", "Knowledge-base retrieval", "Human escalation"],
   },
   {
+    tab: "Ops dashboard",
     title: "Operations dashboard",
-    description:
-      "Internal ops console with live metrics, role-based access, and exportable reports.",
+    body: "Internal ops console with live metrics, role-based access, and exportable reports.",
     stack: ["React", "FastAPI", "Postgres"],
+    parts: ["Live metrics", "Role-based access", "Exportable reports"],
   },
   {
+    tab: "Booking",
     title: "Appointment booking",
-    description:
-      "Scheduling with calendar slots, reminders, and admin management as a reusable pattern.",
+    body: "Scheduling with calendar slots, reminders, and admin management as a reusable pattern.",
     stack: ["Next.js", "Node", "Supabase"],
+    parts: ["Calendar slots", "Reminders", "Admin management"],
   },
   {
+    tab: "Documents",
     title: "Document automation",
-    description:
-      "Upload, extract, validate, export. Real document workflows with AI assist.",
+    body: "Upload, extract, validate, export. Real document workflows with AI assist.",
     stack: ["Python", "FastAPI", "Docker"],
+    parts: ["Upload and extract", "Validate", "Export"],
   },
 ];
 
-export default function Demos() {
+const SLIDE_MS = 7000;
+
+export default function Demos({ onContact }: { onContact?: () => void }) {
   const ref = useReveal<HTMLElement>();
-  const [featured, ...rest] = demos;
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setActive((a) => (a + 1) % demos.length), SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [active, paused]);
+
+  const d = demos[active];
+  const go = (dir: number) => setActive((a) => (a + dir + demos.length) % demos.length);
 
   return (
-    <section id="work" ref={ref} className="section border-t border-line">
+    <section id="work" ref={ref} className="pb-20 md:pb-28">
       <div className="container-site">
-        <div className="reveal max-w-2xl mb-12 md:mb-16">
-          <h2 className="font-display font-bold text-3xl md:text-4xl tracking-[-0.035em] text-main mb-4">
-            Selected work and demos
-          </h2>
-          <p className="text-base md:text-lg text-muted leading-relaxed">
-            Product builds and prototypes that show how we design, ship, and hand off software.
+        <div className="reveal mb-10 max-w-4xl md:mb-12">
+          <h2 className="display-lg mb-5 text-main">Builds and demos that show how we ship.</h2>
+          <p className="lead max-w-3xl">
+            Demo builds of the patterns we ship: AI in the workflow, internal tools, and
+            the product plumbing in between.
           </p>
         </div>
 
-        {/* Featured */}
-        <article className="reveal mb-10 md:mb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-10 md:pb-14 border-b border-line">
-          <div className="lg:col-span-5">
-            <div
-              className="aspect-[4/3] rounded-xl border border-line relative overflow-hidden"
-              style={{
-                background:
-                  "linear-gradient(145deg, var(--accent-soft) 0%, var(--bg-elevated) 55%, var(--bg) 100%)",
-              }}
-            >
-              <div className="absolute inset-0 p-6 flex flex-col justify-between">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-muted">
-                  Featured
-                </span>
-                <p className="font-display text-4xl md:text-5xl font-bold tracking-tighter text-main/10">
-                  AI
-                </p>
-              </div>
+        <div className="reveal frame p-6 md:p-12">
+          <div key={active} className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="flex flex-col">
+              <h3 className="display-md mb-4 text-main">{d.title}</h3>
+              <p className="mb-8 max-w-md text-muted">{d.body}</p>
+              <ul className="mb-8 flex flex-wrap gap-2">
+                {d.stack.map((t) => (
+                  <li key={t} className="border border-line px-2.5 py-1 text-xs text-muted">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              {onContact && (
+                <button type="button" onClick={onContact} className="btn btn-primary mt-auto self-start">
+                  Build something like this <span className="arrow">→</span>
+                </button>
+              )}
+            </div>
+
+            <div>
+              <p className="eyebrow mb-3">Case {String(active + 1).padStart(2, "0")}</p>
+              <p className="display-stat mb-4 text-main">{d.parts.length} parts.</p>
+              <p className="mb-6 text-lg text-muted">One shipped workflow.</p>
+              <ul className="grid border-t border-line sm:grid-cols-3">
+                {d.parts.map((p, i) => (
+                  <li key={p} className={`pt-5 ${i > 0 ? "sm:pl-5" : ""}`}>
+                    <p className="text-2xl tracking-[-0.04em] text-main">0{i + 1}</p>
+                    <p className="mt-1 text-sm text-muted">{p}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            <h3 className="font-display font-semibold text-2xl md:text-3xl tracking-tight text-main mb-3">
-              {featured.title}
-            </h3>
-            <p className="text-base text-muted leading-relaxed max-w-lg mb-6">
-              {featured.description}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {featured.stack.map((t) => (
-                <span
-                  key={t}
-                  className="text-[12px] font-medium text-muted border border-line rounded-md px-2.5 py-1"
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              {demos.map((x, i) => (
+                <button
+                  key={x.tab}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  className={`relative pb-2 text-sm transition-colors ${
+                    i === active ? "text-main" : "text-muted hover:text-main"
+                  }`}
                 >
-                  {t}
-                </span>
+                  {x.tab}
+                  {i === active && (
+                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--accent)]" />
+                  )}
+                </button>
               ))}
             </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setPaused((p) => !p)}
+                className="text-xs text-muted hover:text-main"
+              >
+                {paused ? "▶ Play" : "❚❚ Pause"}
+              </button>
+              <span className="mono text-faint">
+                {String(active + 1).padStart(2, "0")} / {String(demos.length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                className="flex h-9 w-9 items-center justify-center border border-line text-main hover:border-strong"
+                aria-label="Previous"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                className="flex h-9 w-9 items-center justify-center border border-line text-main hover:border-strong"
+                aria-label="Next"
+              >
+                →
+              </button>
+            </div>
           </div>
-        </article>
-
-        {/* Rest as compact rows */}
-        <div className="reveal grid grid-cols-1 md:grid-cols-3 gap-0 md:gap-0">
-          {rest.map((demo, i) => (
-            <article
-              key={demo.title}
-              className={`py-6 md:py-0 md:px-6 first:md:pl-0 last:md:pr-0 border-b md:border-b-0 md:border-l border-line first:md:border-l-0 stagger-${i + 1}`}
-            >
-              <h3 className="font-display font-semibold text-lg tracking-tight text-main mb-2">
-                {demo.title}
-              </h3>
-              <p className="text-sm text-muted leading-relaxed mb-4">
-                {demo.description}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {demo.stack.map((t) => (
-                  <span key={t} className="text-[11px] text-faint">
-                    {t}
-                    {demo.stack.indexOf(t) < demo.stack.length - 1 ? " ·" : ""}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
         </div>
       </div>
     </section>

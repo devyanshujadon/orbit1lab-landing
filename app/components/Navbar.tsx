@@ -1,22 +1,24 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
+import { BrandLockup } from "./BrandMark";
 
 interface NavbarProps {
   onContactClick: () => void;
 }
 
-const navItems = [
+const links = [
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
+  { label: "Process", href: "#process" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];
 
 export default function Navbar({ onContactClick }: NavbarProps) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -27,78 +29,60 @@ export default function Navbar({ onContactClick }: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isMenuOpen]);
-
-  const closeMenu = () => setIsMenuOpen(false);
+  }, [open]);
 
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-          scrolled || isMenuOpen
-            ? "bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] border-b border-line backdrop-blur-md"
-            : "bg-transparent border-b border-transparent"
+        className={`fixed inset-x-0 top-0 z-50 bg-page transition-[border-color] duration-300 border-b ${
+          scrolled || open ? "border-line" : "border-transparent"
         }`}
       >
-        <div className="container-site flex h-14 md:h-16 items-center justify-between gap-4">
-          <Link href="#" className="flex items-center gap-2.5" onClick={closeMenu}>
-            <img
-              src="/logos/concept-orbit/icon.svg"
-              alt="Orbit1Lab"
-              width={28}
-              height={28}
-              className="h-7 w-7 rounded-[8px]"
-            />
-            <span className="text-[14px] font-display font-semibold tracking-tight text-main">
-              Orbit<span className="text-[var(--accent)]">1</span>Lab
-            </span>
+        <div className="container-site flex h-[4.25rem] items-center justify-between gap-4">
+          <Link href="#" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+            <BrandLockup />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1">
-            {navItems.map((item) => (
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 md:flex">
+            {links.map((l) => (
               <Link
-                key={item.href}
-                href={item.href}
-                className="px-3 py-2 text-[13px] font-medium text-muted hover:text-main transition-colors duration-300"
+                key={l.href}
+                href={l.href}
+                className="text-sm text-main transition-colors hover:text-[var(--accent)]"
               >
-                {item.label}
+                {l.label}
               </Link>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
-
             <button
+              type="button"
               onClick={onContactClick}
-              className="hidden sm:inline-flex btn-primary !h-9 !px-4 !text-[13px]"
+              className="hidden sm:inline-flex btn btn-primary !text-sm"
             >
               Book a call
             </button>
-
             <button
-              onClick={() => setIsMenuOpen((v) => !v)}
-              className="lg:hidden relative h-9 w-9 rounded-lg border border-line flex items-center justify-center"
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isMenuOpen}
+              type="button"
+              className="md:hidden relative h-[2.625rem] w-[2.625rem] border border-line"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
             >
               <span
-                className={`absolute h-[1.5px] w-4 bg-[var(--text)] rounded-full transition-all duration-400 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                  isMenuOpen ? "rotate-45" : "-translate-y-[3.5px]"
+                className={`absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 bg-[var(--text)] transition ${
+                  open ? "rotate-45" : "-translate-y-1"
                 }`}
               />
               <span
-                className={`absolute h-[1.5px] w-4 bg-[var(--text)] rounded-full transition-all duration-400 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                  isMenuOpen ? "opacity-0 scale-x-0" : "opacity-100"
-                }`}
-              />
-              <span
-                className={`absolute h-[1.5px] w-4 bg-[var(--text)] rounded-full transition-all duration-400 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                  isMenuOpen ? "-rotate-45" : "translate-y-[3.5px]"
+                className={`absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 bg-[var(--text)] transition ${
+                  open ? "-rotate-45" : "translate-y-1"
                 }`}
               />
             </button>
@@ -106,44 +90,32 @@ export default function Navbar({ onContactClick }: NavbarProps) {
         </div>
       </header>
 
-      {/* Mobile menu */}
-      <div
-        className={`fixed inset-0 z-[55] lg:hidden transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-          isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-        style={{
-          background: "color-mix(in srgb, var(--bg) 96%, transparent)",
-        }}
-      >
-        <div className="container-site pt-24 pb-10 flex flex-col h-full">
-          <nav className="flex flex-col">
-            {navItems.map((item, i) => (
+      {open && (
+        <div className="fixed inset-0 z-40 bg-page pt-24 md:hidden">
+          <div className="container-site flex flex-col">
+            {links.map((l) => (
               <Link
-                key={item.href}
-                href={item.href}
-                onClick={closeMenu}
-                className={`py-4 text-[2rem] font-display font-semibold tracking-tight text-main border-b border-line transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                  isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-                }`}
-                style={{ transitionDelay: isMenuOpen ? `${80 + i * 50}ms` : "0ms" }}
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="border-b border-line py-4 text-2xl tracking-tight text-main"
               >
-                {item.label}
+                {l.label}
               </Link>
             ))}
-          </nav>
-          <div className="mt-auto pt-8">
             <button
+              type="button"
               onClick={() => {
                 onContactClick();
-                closeMenu();
+                setOpen(false);
               }}
-              className="w-full btn-primary"
+              className="btn btn-primary mt-8 w-full"
             >
-              Book a discovery call
+              Book a call
             </button>
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

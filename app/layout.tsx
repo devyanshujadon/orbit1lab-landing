@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
-import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter_Tight, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
 });
@@ -32,7 +25,8 @@ export const metadata: Metadata = {
     locale: "en_IN",
   },
   icons: {
-    icon: "/favicon.svg",
+    icon: "/favicon.png",
+    apple: "/apple-icon.png",
   },
 };
 
@@ -51,7 +45,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${syne.variable} ${jakarta.variable} ${jetbrainsMono.variable} bg-page text-main font-body antialiased overflow-x-hidden`}
+        className={`${interTight.variable} ${geistMono.variable} bg-page text-main font-sans antialiased overflow-x-hidden`}
       >
         {children}
       </body>

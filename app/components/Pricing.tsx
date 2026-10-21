@@ -11,22 +11,21 @@ const plans = [
     name: "Starter MVP",
     price: "$5k–15k",
     period: "per project",
-    description: "Validate an idea with a focused first version.",
+    body: "Validate an idea with a focused first version.",
     features: [
       "Scoped MVP definition",
       "Core user flows",
       "Production deployment",
-      "2-6 week typical range",
+      "2–6 week typical range",
       "Handoff documentation",
     ],
-    cta: "Discuss MVP scope",
     featured: false,
   },
   {
     name: "Growth product",
     price: "$15k–45k",
     period: "per project",
-    description: "Full product build with more features and polish.",
+    body: "Full product build with more features and polish.",
     features: [
       "Multi-feature roadmap",
       "Auth, roles, dashboards",
@@ -34,14 +33,13 @@ const plans = [
       "CI/CD and cloud setup",
       "Launch support",
     ],
-    cta: "Plan a product build",
     featured: true,
   },
   {
     name: "Dedicated partnership",
     price: "From $4k",
     period: "per month",
-    description: "Ongoing product engineering as an embedded team.",
+    body: "Ongoing product engineering as an embedded team.",
     features: [
       "Retainer or dedicated capacity",
       "Continuous delivery",
@@ -49,7 +47,6 @@ const plans = [
       "Architecture ownership",
       "Flexible monthly scope",
     ],
-    cta: "Request a quote",
     featured: false,
   },
 ];
@@ -58,58 +55,52 @@ export default function Pricing({ onContact }: PricingProps) {
   const ref = useReveal<HTMLElement>();
 
   return (
-    <section id="pricing" ref={ref} className="section border-t border-line">
+    <section id="pricing" ref={ref} className="section !pt-0">
       <div className="container-site">
-        <div className="reveal max-w-2xl mb-12 md:mb-16">
-          <h2 className="font-display font-bold text-3xl md:text-4xl tracking-[-0.035em] text-main mb-4">
-            Transparent pricing
+        <div className="reveal mb-12 max-w-4xl md:mb-16">
+          <p className="eyebrow mb-5">Transparent pricing</p>
+          <h2 className="display-lg mb-5 text-main">
+            Start with one project.
+            <br />
+            Plan early with honest ranges.
           </h2>
-          <p className="text-base md:text-lg text-muted leading-relaxed">
-            Prices in USD. Final quotes depend on scope. These ranges help you plan early.
-          </p>
+          <p className="lead">Prices in USD. Final quotes depend on scope.</p>
         </div>
 
-        <div className="reveal grid grid-cols-1 md:grid-cols-3 gap-0 border border-line rounded-xl overflow-hidden">
-          {plans.map((plan, i) => (
+        <div className="reveal grid gap-4 md:grid-cols-3">
+          {plans.map((plan) => (
             <article
               key={plan.name}
-              className={`relative flex flex-col p-6 md:p-8 border-b md:border-b-0 md:border-r border-line last:border-r-0 last:border-b-0 ${
-                plan.featured
-                  ? "bg-[var(--bg-elevated)]"
-                  : "bg-transparent"
-              } stagger-${i + 1}`}
+              className={`frame flex flex-col p-6 md:p-8 ${
+                plan.featured ? "border-t-2 !border-t-[var(--accent)] bg-sage" : "bg-surface"
+              }`}
             >
-              {plan.featured && (
-                <span className="absolute top-4 right-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-                  Popular
-                </span>
-              )}
-              <h3 className="font-display font-semibold text-[15px] tracking-tight text-main">
-                {plan.name}
-              </h3>
-              <div className="mt-3 flex items-baseline gap-2 flex-wrap">
-                <p className="font-display font-bold text-3xl tracking-tight tabular-nums text-main">
-                  {plan.price}
-                </p>
-                <span className="text-sm text-faint">{plan.period}</span>
+              <div className="mb-8 flex items-center justify-between">
+                <h3 className="text-main">{plan.name}</h3>
+                {plan.featured && <span className="eyebrow">Most common</span>}
               </div>
-              <p className="mt-2 text-sm text-muted leading-relaxed mb-6 min-h-[2.75rem]">
-                {plan.description}
-              </p>
-              <ul className="space-y-2.5 mb-8 flex-1">
+              <p className="text-5xl tracking-[-0.055em] text-main">{plan.price}</p>
+              <p className="mt-2 text-sm text-muted">{plan.period}</p>
+              <p className="mt-5 mb-6 text-muted">{plan.body}</p>
+              <ul className="mb-8 flex-1">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm text-muted">
-                    <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
+                  <li key={f} className="flex gap-3 border-t border-line py-3 text-sm text-main">
+                    <span className="text-accent" aria-hidden>
+                      ✓
+                    </span>
                     {f}
                   </li>
                 ))}
               </ul>
-              <button
-                onClick={onContact}
-                className={plan.featured ? "btn-primary w-full" : "btn-secondary w-full"}
-              >
-                {plan.cta}
-              </button>
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={onContact}
+                  className={`btn ${plan.featured ? "btn-primary" : "btn-secondary"}`}
+                >
+                  {plan.featured ? "Plan a product build" : "Discuss scope"}
+                </button>
+              </div>
             </article>
           ))}
         </div>

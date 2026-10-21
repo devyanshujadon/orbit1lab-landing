@@ -6,10 +6,11 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Problem from "./components/Problem";
 import Services from "./components/Services";
-import Process from "./components/Process";
 import Demos from "./components/Demos";
-import TechStack from "./components/TechStack";
+import Process from "./components/Process";
+import Testimonials, { FeatureQuote } from "./components/Testimonials";
 import WhyUs from "./components/WhyUs";
+import TechStack from "./components/TechStack";
 import Pricing from "./components/Pricing";
 import FAQ from "./components/FAQ";
 import About from "./components/About";
@@ -32,32 +33,32 @@ export default function Home() {
 
   return (
     <>
-      <div className="noise-layer" aria-hidden />
-
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-elevated focus:px-4 focus:py-2 focus:rounded-full focus:border focus:border-line focus:text-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:border focus:border-line focus:bg-elevated focus:px-4 focus:py-2 focus:text-sm"
       >
         Skip to content
       </a>
 
       <Navbar onContactClick={openCall} />
 
-      <main id="main" className="relative min-h-[100dvh]">
+      <main id="main">
         <Hero onBookCall={openCall} onEstimate={openEstimate} />
-        <Problem />
-        <Services />
-        <Process />
-        <Demos />
         <TechStack />
+        <Problem />
+        <Demos onContact={openEstimate} />
+        <FeatureQuote />
+        <Process />
+        <Services onContact={openEstimate} />
         <WhyUs />
+        <Testimonials />
         <Pricing onContact={openEstimate} />
         <FAQ />
         <About />
         <CTA onStart={openCall} />
       </main>
 
-      <Footer />
+      <Footer onContact={openCall} onEstimate={openEstimate} />
 
       <ConsultationModal
         isOpen={modalOpen}
