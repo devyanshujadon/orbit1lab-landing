@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BrandLockup } from "../components/BrandMark";
 
 export const metadata: Metadata = {
-  title: "Terms — Orbit1Lab",
+  title: "Terms",
   description: "Terms of service for Orbit1Lab engagements.",
 };
 

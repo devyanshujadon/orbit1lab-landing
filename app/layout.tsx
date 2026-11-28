@@ -14,15 +14,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Orbit1Lab - AI-powered software for startups",
+  metadataBase: new URL("https://www.orbit1lab.com"),
+  title: {
+    default: "Orbit1Lab - AI-powered software for startups",
+    template: "%s · Orbit1Lab",
+  },
   description:
     "We build AI-powered software for startups and growing businesses. MVPs, internal tools, and web apps with clear timelines and full code ownership. Pune, India.",
+  alternates: {
+    canonical: "./",
+  },
   openGraph: {
-    title: "Orbit1Lab - AI-powered software for startups",
-    description:
-      "Clear process, transparent pricing, and product-grade delivery for startups and growing teams.",
     type: "website",
     locale: "en_IN",
+    siteName: "Orbit1Lab",
+    url: "./",
   },
   icons: {
     icon: "/favicon.png",

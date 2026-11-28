@@ -15,6 +15,7 @@ const links = [
   { label: "Process", href: "#process" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export default function Navbar({ onContactClick }: NavbarProps) {
